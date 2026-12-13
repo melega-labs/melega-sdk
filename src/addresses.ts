@@ -47,10 +47,33 @@ export const melegaSwapV2 = {
   },
 } as const satisfies Record<ChainKey, MelegaSwapV2Deployment>;
 
-/** MARCO token addresses (see melega-contracts for verification details). */
+/**
+ * Canonical MARCO token addresses: the definitive contracts, as listed on
+ * marco.melega.ai, CoinMarketCap and CoinGecko.
+ * Source of truth: https://github.com/melega-labs/melega-contracts (checked 2026-12-13).
+ *
+ * Base is the official MARCO contract on Base and is pending a correct listing on
+ * CoinMarketCap and CoinGecko. Solana is a mint address, not an EVM address.
+ */
 export const marco = {
   bsc: "0x963556de0eb8138E97A85F0A86eE0acD159D210b",
+  base: "0xa2c8b941542AE0599774D1661CB7B773BC0e79C7",
+  polygon: "0xF31A621A0e75d90fdA320EeE52956D718Fa34615",
+  robinhood: "0x803925DacEcCc32343cdac0C731dB07a1A384bFB",
+  arc: "0x30Eb6f2878f60Ba0eD6418BFE7CAdCd0F475A265",
+  solana: "6SWgjmuTyPAcYYU77Mzf1gE6QA7ZcZsbsfiThz2cW1VF",
+} as const;
+
+/** Status of the Base entry in `marco`. */
+export const marcoBaseStatus = "official-pending-correct-listing" as const;
+
+/**
+ * @deprecated Legacy MARCO test deployments. Do not use them as MARCO.
+ * Use `marco` instead. Kept only so existing integrations can recognise and migrate away from them.
+ */
+export const marcoLegacy = {
   base: "0x56e46bE7714550A4Cb7bD0863BaB2680c099d8d7",
   polygon: "0xD3e28c74177B812d1543A406aD1A97ee3C398AC2",
-  solana: ["AtiJdvBNZQgo2y7H35822sH39Ygnsa9rKNa6jChonm2V", "6SWgjmuTyPAcYYU77Mzf1gE6QA7ZcZsbsfiThz2cW1VF"],
+  solanaOftMint: "AtiJdvBNZQgo2y7H35822sH39Ygnsa9rKNa6jChonm2V",
+  layerZeroOftOrAdapter: "0xC92B49ddF9312cbfc01Ad397963dF915C7a2399E",
 } as const;

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Breaking:** `marco` now holds the canonical MARCO addresses: BNB Smart Chain, Base `0xa2c8…79C7` (official, pending a correct listing), Polygon, Robinhood Chain, Arc and Solana. The Base and Polygon entries previously pointed to legacy test deployments, and `marco.solana` is now a single mint instead of an array.
+- Added `marcoLegacy` (deprecated): the legacy MARCO test deployments on Base and Polygon, the Solana OFT mint and the LayerZero OFT / adapter.
+- Added `marcoBaseStatus` (`"official-pending-correct-listing"`).
+
 ## 0.1.0 (2026-12-13)
 
 First release.
