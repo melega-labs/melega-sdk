@@ -4,11 +4,15 @@ Small, dependency-free TypeScript package with **chain configs**, **contract add
 
 Addresses come from [melega-contracts](https://github.com/melega-labs/melega-contracts). Each deployment carries its verification status (`explorer-verified` or `onchain-confirmed`). See that repository for the checks performed.
 
-> Status: `0.1.0`, not yet published to npm. Install from GitHub for now.
+> Status: `0.1.0`. Publishing to npm is pending. Until then, install from GitHub.
 
 ## Install
 
 ```sh
+# once published to npm
+npm install @melega-labs/sdk
+
+# today
 npm install github:melega-labs/melega-sdk
 ```
 
@@ -45,6 +49,10 @@ console.log(chains.bsc.id, getChainById(8453)?.name, explorerAddressUrl("bsc", r
 - The Arbitrum and Avalanche factories had no pairs when last checked.
 - No RPC endpoints are bundled; bring your own.
 - Always verify addresses on a block explorer before sending transactions.
+
+## Releasing
+
+Push a tag `vX.Y.Z` that matches `package.json`. The `Publish to npm` workflow builds and publishes with provenance, using the `NPM_TOKEN` repository secret.
 
 ## Development
 
